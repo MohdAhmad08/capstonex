@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #2A2A2A;
+  --bg-secondary: #333333;
+  --bg-card: #383838;
+  --bg-elevated: #414141;
+  --border-color: #555555;
+  --text-primary: #F5F5F5;
+  --text-secondary: #C0C0C0;
+  --accent-red: #E10600;
+  --accent-red-hover: #FF2520;
+  --status-success: #3DBB78;
+  --status-warning: #F0B429;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom restrained dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2A2A2A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4A4A4A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
