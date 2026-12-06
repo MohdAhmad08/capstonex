@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,6 +14,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "Capstonex AI"
     APP_ENV: str = "development"
     DEBUG: bool = True
+    ALLOW_DEMO_SEED: bool = True
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "sqlite:///./capstonex.db"
@@ -42,6 +44,8 @@ class Settings(BaseSettings):
     @property
     def effective_database_url(self) -> str:
         url = self.DATABASE_URL.strip()
+        if os.getenv("VERCEL") and url == "sqlite:///./capstonex.db":
+            return "sqlite:////tmp/capstonex.db"
         if url.startswith("postgres://"):
             return "postgresql+psycopg2://" + url[len("postgres://"):]
         if url.startswith("postgresql://"):

@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,14 +12,18 @@ from app.api.v1.security_github_risks import github_router, risks_router, securi
 from app.api.v1.teams_tasks import milestones_router, tasks_router, teams_router
 from app.api.v1.users_profiles import profiles_router, users_router
 from app.core.config import get_settings
-from app.core.database import SessionLocal
+from app.core.database import Base, SessionLocal, engine
 from app.core.security import RateLimitMiddleware, SecurityHeadersMiddleware
 from app.db.seed import seed_reference_data
+import app.models  # noqa: F401
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    settings = get_settings()
     try:
+        if os.getenv("VERCEL") and settings.is_sqlite:
+            Base.metadata.create_all(bind=engine)
         db = SessionLocal()
         seed_reference_data(db)
         db.close()

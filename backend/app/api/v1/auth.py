@@ -227,7 +227,7 @@ def trigger_demo_seed(db: Session = Depends(get_db)):
     from app.db.seed import seed_demo_accounts
 
     settings = get_settings()
-    if settings.APP_ENV == "production":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Demo seeding is disabled in production")
+    if not settings.ALLOW_DEMO_SEED:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Demo seeding is disabled")
     accounts = seed_demo_accounts(db)
     return {"message": "Demo accounts initialized", "accounts": accounts}
