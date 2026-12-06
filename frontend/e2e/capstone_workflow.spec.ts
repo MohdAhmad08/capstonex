@@ -4,10 +4,11 @@ test('Full Capstone User Journey: Register -> Profile -> Discovery -> Select -> 
   const uniqueEmail = `e2e.${Date.now()}@capstonex.ai`;
 
   await page.goto('/register');
-  await page.getByLabel('Full Name').fill('E2E Capstone Student');
-  await page.getByLabel('Email').fill(uniqueEmail);
-  await page.getByLabel('Password').fill('E2ePass123');
-  await page.getByRole('button', { name: /Register & Enter Workspace/i }).click();
+  const signupPane = page.locator('.capx-pane-up');
+  await signupPane.getByLabel('Full Name').fill('E2E Capstone Student');
+  await signupPane.getByLabel('Email').fill(uniqueEmail);
+  await signupPane.getByLabel('Password', { exact: true }).fill('E2ePass123');
+  await signupPane.getByRole('button', { name: /Create Account/i }).click();
 
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByText(/Welcome back, E2E Capstone Student/i)).toBeVisible();

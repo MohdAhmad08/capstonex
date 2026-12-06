@@ -62,6 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     localStorage.setItem(TOKEN_STORAGE_KEY, res.access_token);
     localStorage.setItem(REFRESH_STORAGE_KEY, res.refresh_token);
+    setActiveProjectId(null);
     setUser(res.user);
     return res.user;
   };
@@ -73,6 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     localStorage.setItem(TOKEN_STORAGE_KEY, res.access_token);
     localStorage.setItem(REFRESH_STORAGE_KEY, res.refresh_token);
+    setActiveProjectId(null);
     setUser(res.user);
     return res.user;
   };

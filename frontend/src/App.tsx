@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { AppLayout } from '@/components/Layout';
 import { AboutPage, FeaturesPage, LandingPage } from '@/pages/LandingPage';
-import { LoginPage, RegisterPage } from '@/pages/AuthPages';
+import { AnimatedAuthPage, LoginPage, RegisterPage } from '@/pages/AuthPages';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { DiscoveryPage } from '@/pages/DiscoveryPage';
@@ -58,6 +58,7 @@ export function App() {
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/auth" element={<AnimatedAuthPage />} />
 
             <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
