@@ -40,7 +40,7 @@ class Base(DeclarativeBase):
 
 def create_db_engine(database_url: str | None = None):
     settings = get_settings()
-    url = database_url or settings.DATABASE_URL
+    url = database_url or settings.effective_database_url
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     engine = create_engine(
         url,

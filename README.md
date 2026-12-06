@@ -28,18 +28,29 @@ FastAPI Modular Monolith (Argon2id, JWT + Refresh Rotation, RBAC, Rate Limiter)
 PostgreSQL (pgvector image in Docker) / SQLite (local fallback) + Alembic Migrations
 ```
 
-## Quick Start (Docker Compose)
+## Quick Start (Production Docker Compose)
 
 1. Copy environment variables:
    ```bash
    cp .env.example .env
    ```
-   Update `JWT_SECRET_KEY` and any optional API keys (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`).
-2. Start PostgreSQL, FastAPI backend (with automatic `alembic upgrade head`), and React frontend:
+   Set a strong `JWT_SECRET_KEY`, `POSTGRES_PASSWORD`, and any optional API keys (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`).
+2. Build and start PostgreSQL (`pgvector/pgvector:pg16`), FastAPI backend (non-root container with automatic `alembic upgrade head` & `/health` check), and the Nginx-served React production bundle:
    ```bash
-   docker compose up --build
+   docker compose up --build -d
    ```
-3. Open `http://localhost:5173` (Frontend) and `http://localhost:8000/docs` (OpenAPI Swagger).
+3. Open `http://localhost:5173` (Nginx serves the production SPA and reverse-proxies `/api/` and WebSockets to `backend:8000`) and `http://localhost:8000/docs` (OpenAPI Swagger).
+
+## Cloud Deployment (Render Blueprint)
+
+The repository includes [render.yaml](render.yaml) for one-click deployment on Render:
+1. Push your repository to GitHub (`https://github.com/MohdAhmad08/capstonex`).
+2. In Render, choose **New → Blueprint** and select the `capstonex` repository.
+3. Render automatically provisions:
+   - `capstonex-db` (Managed PostgreSQL)
+   - `capstonex-backend` (FastAPI + Alembic migrations on startup, auto-generated `JWT_SECRET_KEY`)
+   - `capstonex-frontend` (Vite static build with SPA `/* -> /index.html` rewrite)
+4. Update `CORS_ORIGINS` on `capstonex-backend` and `VITE_API_BASE_URL` / `VITE_WS_BASE_URL` on `capstonex-frontend` if you attach a custom domain.
 
 ## Local Development (Without Docker)
 

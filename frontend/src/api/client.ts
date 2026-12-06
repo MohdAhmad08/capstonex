@@ -92,7 +92,14 @@ export async function apiRequest<T>(
 }
 
 export function getWsUrl(projectId: string): string {
-  const base = import.meta.env.VITE_WS_BASE_URL || 'ws://localhost:8000/api/v1/ws';
+  const configured = import.meta.env.VITE_WS_BASE_URL || 'ws://localhost:8000/api/v1/ws';
+  let base = configured;
+  if (configured.startsWith('/') && typeof window !== 'undefined') {
+    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    base = `${proto}//${window.location.host}${configured}`;
+  } else if (typeof window !== 'undefined' && window.location.protocol === 'https:' && configured.startsWith('ws://')) {
+    base = configured.replace(/^ws:\/\//, 'wss://');
+  }
   const token = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
   return `${base}/${projectId}?token=${encodeURIComponent(token)}`;
 }

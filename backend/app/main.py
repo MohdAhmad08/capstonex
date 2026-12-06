@@ -66,9 +66,27 @@ def create_app() -> FastAPI:
     app.include_router(admin_router, prefix=prefix)
     app.include_router(ws_router, prefix=prefix)
 
+    @app.get("/", tags=["Health"])
+    def root():
+        return {"service": settings.APP_NAME, "docs": "/docs", "health": "/health"}
+
     @app.get("/health", tags=["Health"])
     def health_check():
-        return {"status": "healthy", "service": settings.APP_NAME, "env": settings.APP_ENV}
+        from sqlalchemy import text
+
+        db_ok = False
+        try:
+            with SessionLocal() as db:
+                db.execute(text("SELECT 1"))
+                db_ok = True
+        except Exception:
+            db_ok = False
+        return {
+            "status": "healthy" if db_ok else "degraded",
+            "database": "connected" if db_ok else "unavailable",
+            "service": settings.APP_NAME,
+            "env": settings.APP_ENV,
+        }
 
     return app
 
